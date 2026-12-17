@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f0f13">
@@ -250,3 +250,10 @@
   <h3>Exportando Video en MP4...</h3>
   <p style="font-size:12px;color:#aaa;">Renderizando capas, croma, texto y audio. No salgas de la pantalla.</p>
 </div>
+
+// Modo Offline Real
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
